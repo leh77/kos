@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kos Homes Ltd. — Brand Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --void:      #141210;
+    --depth:     #26211A;
+    --mid:       #6B6358;
+    --pale:      #C8C0B4;
+    --paper:     #F4EFE6;
+    --gold:      #C49A3C;
+    --rule:      rgba(38,33,26,0.1);
+    --serif:     'Cormorant Garamond', serif;
+    --mono:      'DM Mono', monospace;
+  }
+
+  body { background: var(--paper); color: var(--void); font-family: var(--serif); }
+
+  /* ── UTILITIES ── */
+  .mono { font-family: var(--mono); }
+  .lbl {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.22em;
+    color: var(--mid); text-transform: uppercase;
+    margin-bottom: 48px; display: flex; align-items: center; gap: 16px;
+  }
+  .lbl::after { content: ''; flex: 1; height: 0.5px; background: var(--rule); }
+  .lbl-inv { color: var(--depth); }
+  .lbl-inv::after { background: var(--depth); }
+  .gold-bar { height: 1.5px; background: var(--gold); }
+  .rule-h { border: none; border-top: 0.5px solid var(--rule); }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--void);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-ghost {
+    position: absolute; bottom: -120px; left: -40px;
+    font-family: var(--serif); font-weight: 300;
+    font-size: 42vw; color: transparent;
+    -webkit-text-stroke: 0.5px rgba(196,154,60,0.06);
+    line-height: 1; pointer-events: none; letter-spacing: 0.03em;
+  }
+  .cover-top { display: flex; justify-content: space-between; position: relative; z-index: 2; }
+  .cover-top-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.22em; color: var(--depth); text-transform: uppercase; }
+  .cover-main { position: relative; z-index: 2; }
+  .cover-wm { font-family: var(--serif); font-weight: 300; font-size: clamp(80px, 18vw, 210px); letter-spacing: 0.05em; color: var(--paper); line-height: 0.88; }
+  .cover-homes { font-family: var(--mono); font-size: 11px; letter-spacing: 0.32em; color: var(--depth); text-transform: uppercase; margin-top: 16px; }
+  .cover-gold { width: 48px; margin-top: 28px; }
+  .cover-foot { display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 2; }
+  .cover-def { font-family: var(--serif); font-size: 18px; font-weight: 300; font-style: italic; color: rgba(200,192,180,0.5); line-height: 1.65; max-width: 380px; }
+  .cover-source { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; color: var(--depth); font-style: normal; display: block; margin-top: 10px; }
+  .cover-meta { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; color: var(--depth); text-align: right; line-height: 2.4; }
+
+  /* ── SECTION SHELLS ── */
+  .sec { padding: 68px 64px; border-bottom: 0.5px solid var(--rule); }
+  .sec-dark { background: var(--void); border-bottom-color: var(--depth); }
+  .sec-depth { background: var(--depth); border-bottom-color: rgba(38,33,26,0.4); }
+  .sec-paper { background: var(--paper); }
+  .sec-no-pad { padding: 0; }
+
+  /* ── TWO COL ── */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .col { padding-right: 48px; }
+  .col + .col { padding-right: 0; padding-left: 48px; border-left: 0.5px solid var(--rule); }
+  .col-dark + .col-dark { border-left-color: var(--depth); }
+
+  /* ── THREE COL ── */
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .tc { padding: 40px; border-right: 0.5px solid var(--rule); }
+  .tc:last-child { border-right: none; }
+  .tc-dark { border-right-color: var(--depth); }
+
+  /* ── TYPE HIERARCHY ── */
+  .t-display { font-family: var(--serif); font-weight: 300; font-size: 42px; color: var(--void); line-height: 1.1; }
+  .t-display-inv { color: var(--paper); }
+  .t-h1 { font-family: var(--serif); font-weight: 300; font-size: 28px; color: var(--void); }
+  .t-h1-inv { color: var(--paper); }
+  .t-h2 { font-family: var(--serif); font-weight: 300; font-size: 20px; color: var(--void); }
+  .t-h2-inv { color: var(--pale); }
+  .t-italic { font-style: italic; }
+  .t-body { font-family: var(--mono); font-size: 11px; color: var(--mid); line-height: 1.85; letter-spacing: 0.02em; }
+  .t-body-light { color: var(--mid); }
+  .t-body-paper { color: rgba(200,192,180,0.7); }
+  .t-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; color: var(--mid); text-transform: uppercase; margin-bottom: 12px; display: block; }
+  .t-label-gold { color: var(--gold); }
+
+  /* ── DEFINITION BLOCK ── */
+  .def-block { padding: 52px 64px; background: var(--void); border-bottom: 0.5px solid var(--depth); }
+  .def-word { font-family: var(--serif); font-weight: 300; font-size: 80px; color: var(--paper); letter-spacing: 0.04em; line-height: 1; margin-bottom: 6px; }
+  .def-phonetic { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--mid); margin-bottom: 28px; }
+  .def-grid { display: grid; grid-template-columns: auto 1fr; gap: 32px 48px; }
+  .def-pos { font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; padding-top: 2px; }
+  .def-meaning { font-family: var(--serif); font-size: 20px; font-weight: 300; color: var(--pale); line-height: 1.5; }
+  .def-example { font-family: var(--serif); font-size: 16px; font-weight: 300; font-style: italic; color: var(--mid); line-height: 1.6; margin-top: 6px; }
+  .def-origin { font-family: var(--mono); font-size: 9px; color: var(--depth); letter-spacing: 0.1em; margin-top: 32px; }
+
+  /* ── BRAND STATEMENT ── */
+  .brand-stmt { padding: 68px 64px; background: var(--void); border-bottom: 0.5px solid var(--depth); }
+  .stmt-main { font-family: var(--serif); font-weight: 300; font-size: 38px; color: var(--paper); line-height: 1.25; max-width: 700px; margin-bottom: 32px; }
+  .stmt-gold { width: 40px; margin-bottom: 32px; }
+  .stmt-sub { font-family: var(--mono); font-size: 11px; color: var(--mid); line-height: 1.85; max-width: 560px; }
+
+  /* ── ORIGIN STORY ── */
+  .origin-two { display: grid; grid-template-columns: 1fr 1fr; }
+  .origin-col { padding: 52px; }
+  .origin-col:first-child { border-right: 0.5px solid var(--rule); }
+
+  /* ── WHO WE ARE / NOT ── */
+  .are-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .are-col { padding: 52px; }
+  .are-col-dark { background: var(--void); }
+  .are-col-mid { background: var(--depth); }
+  .are-col:first-child { border-right: 0.5px solid var(--depth); }
+  .are-item { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 0.5px solid rgba(38,33,26,0.3); }
+  .are-item-light { border-bottom-color: var(--depth); }
+  .are-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .are-word { font-family: var(--serif); font-size: 24px; font-weight: 300; color: var(--paper); margin-bottom: 6px; }
+  .are-desc { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.8; }
+
+  /* ── AUDIENCE ── */
+  .aud-three { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .aud-cell { padding: 44px 40px; border-right: 0.5px solid var(--rule); }
+  .aud-cell:last-child { border-right: none; }
+  .aud-num { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; color: var(--pale); text-transform: uppercase; margin-bottom: 16px; }
+  .aud-title { font-family: var(--serif); font-size: 22px; font-weight: 300; color: var(--void); margin-bottom: 12px; }
+  .aud-body { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.8; }
+  .aud-wants { margin-top: 14px; }
+  .aud-want { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.8; display: flex; gap: 8px; }
+  .aud-want::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+
+  /* ── PILLARS ── */
+  .pillar-three { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .pillar { padding: 48px 40px; border-right: 0.5px solid var(--depth); }
+  .pillar:last-child { border-right: none; }
+  .pillar-n { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--depth); text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .pillar-n::after { content: ''; flex: 1; height: 0.5px; background: var(--depth); }
+  .pillar-t { font-family: var(--serif); font-size: 24px; font-weight: 300; color: var(--paper); margin-bottom: 12px; }
+  .pillar-b { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.85; }
+
+  /* ── VOICE ── */
+  .voice-two { display: grid; grid-template-columns: 1fr 1fr; }
+  .vc { padding: 52px; border-right: 0.5px solid var(--depth); }
+  .vc:last-child { border-right: none; }
+  .vc-head { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 28px; }
+  .vi { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 0.5px solid var(--depth); }
+  .vi:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .vi-word { font-family: var(--serif); font-size: 22px; font-weight: 300; color: var(--paper); margin-bottom: 6px; }
+  .vi-desc { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.8; }
+
+  /* ── WRITING STYLE EXAMPLES ── */
+  .write-two { display: grid; grid-template-columns: 1fr 1fr; }
+  .wc { padding: 44px; border-right: 0.5px solid var(--rule); }
+  .wc:last-child { border-right: none; }
+  .wc-head { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 20px; }
+  .wc-example { font-family: var(--serif); font-size: 17px; font-weight: 300; line-height: 1.7; margin-bottom: 8px; }
+  .wc-note { font-family: var(--mono); font-size: 9px; color: var(--mid); line-height: 1.6; margin-top: 12px; }
+  .wc-divider { border-top: 0.5px solid var(--rule); margin: 20px 0; }
+
+  /* ── WORDMARK ── */
+  .wm-hero { text-align: center; padding: 80px 64px 64px; border-bottom: 0.5px solid var(--rule); }
+  .wm-main { font-family: var(--serif); font-weight: 300; font-size: clamp(90px, 20vw, 240px); letter-spacing: 0.06em; color: var(--void); line-height: 0.9; }
+  .wm-sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.32em; color: var(--mid); text-transform: uppercase; margin-top: 12px; }
+  .wm-three { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 0.5px solid var(--rule); }
+  .wm-c { padding: 40px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-right: 0.5px solid var(--rule); }
+  .wm-c:last-child { border-right: none; }
+  .wm-mark { font-family: var(--serif); font-weight: 300; font-size: 52px; letter-spacing: 0.08em; line-height: 1; }
+  .wm-tag { font-family: var(--mono); font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .wm-cap { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; margin-top: 4px; }
+  .wm-donts { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 0.5px solid var(--rule); }
+  .wm-dont { padding: 28px 32px; border-right: 0.5px solid var(--rule); }
+  .wm-dont:last-child { border-right: none; }
+  .wm-dont-head { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; color: var(--mid); text-transform: uppercase; margin-bottom: 8px; }
+  .wm-dont-ex { font-family: var(--serif); font-weight: 300; font-size: 22px; color: var(--pale); text-decoration: line-through; text-decoration-color: var(--mid); margin-bottom: 4px; }
+  .wm-dont-note { font-family: var(--mono); font-size: 9px; color: var(--mid); line-height: 1.6; }
+
+  /* ── ICON ── */
+  .icon-split { display: grid; grid-template-columns: 1fr 1fr; }
+  .icon-stage { background: var(--void); display: flex; align-items: center; justify-content: center; padding: 90px 60px; border-right: 0.5px solid var(--depth); position: relative; overflow: hidden; }
+  .icon-info { padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+  .icon-title { font-family: var(--serif); font-size: 28px; font-weight: 300; color: var(--void); margin-bottom: 12px; }
+  .icon-body { font-family: var(--mono); font-size: 11px; color: var(--mid); line-height: 1.85; margin-bottom: 28px; }
+  .icon-sizes { display: flex; align-items: flex-end; gap: 12px; }
+  .isq { border-radius: 4px; background: var(--void); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .icon-lockups { padding: 36px 64px; border-top: 0.5px solid var(--rule); display: flex; flex-direction: column; gap: 16px; }
+  .lk { display: flex; align-items: center; gap: 12px; }
+  .lk-ico { width: 30px; height: 30px; border-radius: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .lk-wm { font-family: var(--serif); font-weight: 300; font-size: 24px; letter-spacing: 0.1em; }
+  .lk-homes { font-family: var(--mono); font-size: 8px; letter-spacing: 0.18em; margin-left: 3px; }
+
+  /* ── PALETTE ── */
+  .pal { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .sw { height: 170px; position: relative; }
+  .sw.accent-sw { border-left: 1.5px solid rgba(196,154,60,0.3); }
+  .sw-info { position: absolute; bottom: 14px; left: 13px; }
+  .sw-name { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; display: block; margin-bottom: 2px; }
+  .sw-hex { font-family: var(--mono); font-size: 8px; letter-spacing: 0.05em; opacity: 0.55; display: block; }
+  .sw-role { position: absolute; top: 12px; right: 12px; font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .pal-rules { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 0.5px solid var(--rule); }
+  .pr { padding: 28px 36px; border-right: 0.5px solid var(--rule); }
+  .pr:last-child { border-right: none; }
+  .pr-t { font-family: var(--serif); font-size: 18px; font-weight: 300; color: var(--void); margin-bottom: 8px; }
+  .pr-b { font-family: var(--mono); font-size: 10px; color: var(--mid); line-height: 1.8; }
+
+  /* ── TYPOGRAPHY ── */
+  .type-two { display: grid; grid-template-columns: 1fr 1fr; }
+  .type-col { padding: 52px; border-right: 0.5px solid var(--rule); }
+  .type-col:last-child { border-right: none; }
+  .type-eyebrow { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--pale); text-transform: uppercase; margin-bottom: 24px; }
+  .type-specimen { font-family: var(--serif); font-weight: 300; font-size: 62px; color: var(--paper); line-height: 1.0; margin-bottom: 24px; }
+  .type-mono-spec { font-family: var(--mono); font-size: 11px; color: var(--mid); line-height: 1.95; }
+  .type-scale { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .type-row { border-top: 0.5px solid var(--depth); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; }
+  .type-tag { font-family: var(--mono); font-size: 9px; color: var(--depth); letter-spacing: 0.1em; }
+
+  /* ── APPLICATIONS ── */
+  .apps { display: grid; grid-template-columns: 1fr 1fr; }
+  .app { border-right: 0.5px solid var(--rule); border-bottom: 0.5px solid var(--rule); }
+  .app:nth-child(2n) { border-right: none; }
+  .app:nth-last-child(-n+2) { border-bottom: none; }
+  .app-cap { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; color: var(--mid); text-transform: uppercase; padding: 22px 32px 0; }
+
+  .bc-stage { padding: 28px 32px; background: var(--pale); display: flex; gap: 14px; flex-wrap: wrap; }
+  .bc { width: 264px; height: 148px; border-radius: 2px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
+  .bc-paper { background: var(--paper); box-shadow: 0 1px 4px rgba(20,18,16,0.12); }
+  .bc-dark { background: var(--void); }
+  .bc-mark { font-family: var(--serif); font-weight: 300; font-size: 26px; letter-spacing: 0.1em; line-height: 1; }
+  .bc-gold { height: 1px; background: var(--gold); width: 100%; margin: 6px 0; }
+  .bc-name { font-family: var(--mono); font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .bc-detail { font-family: var(--mono); font-size: 8px; letter-spacing: 0.08em; }
+
+  .sign-stage { background: var(--depth); padding: 44px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .sign-mark { font-family: var(--serif); font-weight: 300; font-size: 38px; letter-spacing: 0.1em; color: var(--paper); }
+  .sign-sub { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--mid); text-transform: uppercase; }
+  .sign-plate { background: var(--paper); border-radius: 2px; padding: 11px 16px; display: inline-flex; align-items: center; gap: 10px; }
+  .sign-plate-gold { width: 3px; height: 24px; background: var(--gold); border-radius: 2px; flex-shrink: 0; }
+  .sign-plate-text { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; color: var(--mid); line-height: 1.7; }
+
+  .pitch-stage { background: var(--void); padding: 44px; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .pitch-bg { position: absolute; bottom: -50px; right: -20px; font-family: var(--serif); font-weight: 300; font-size: 200px; color: transparent; -webkit-text-stroke: 0.5px rgba(196,154,60,0.05); letter-spacing: 0.04em; line-height: 1; pointer-events: none; }
+  .pitch-mark { font-family: var(--serif); font-weight: 300; font-size: 52px; letter-spacing: 0.08em; color: var(--paper); position: relative; z-index: 2; }
+  .pitch-gold { height: 1.5px; width: 28px; background: var(--gold); margin: 12px 0; position: relative; z-index: 2; }
+  .pitch-title { font-family: var(--serif); font-size: 16px; font-weight: 300; font-style: italic; color: var(--mid); position: relative; z-index: 2; }
+  .pitch-meta { font-family: var(--mono); font-size: 9px; color: var(--depth); letter-spacing: 0.12em; line-height: 2.2; position: relative; z-index: 2; }
+
+  .web-stage { background: var(--paper); padding: 28px 32px; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; }
+  .web-nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 0.5px solid var(--rule); margin-bottom: 28px; }
+  .web-mark { font-family: var(--serif); font-weight: 300; font-size: 20px; letter-spacing: 0.08em; color: var(--void); }
+  .web-links { display: flex; gap: 20px; }
+  .web-link { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; color: var(--mid); }
+  .web-hero { font-family: var(--serif); font-weight: 300; font-size: 36px; color: var(--void); line-height: 1.15; }
+  .web-cta { margin-top: 12px; display: inline-flex; align-items: center; gap: 7px; }
+  .web-cta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+  .web-cta-txt { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; color: var(--gold); }
+
+  /* ── FOOTER ── */
+  .footer { background: var(--void); padding: 52px 64px; display: flex; justify-content: space-between; align-items: flex-end; position: relative; overflow: hidden; border-top: 0.5px solid var(--depth); }
+  .footer-bg { position: absolute; bottom: -70px; left: -40px; font-family: var(--serif); font-weight: 300; font-size: 230px; color: transparent; -webkit-text-stroke: 0.5px rgba(196,154,60,0.04); line-height: 1; pointer-events: none; }
+  .footer-left { position: relative; z-index: 2; }
+  .footer-mark { font-family: var(--serif); font-weight: 300; font-size: 56px; letter-spacing: 0.08em; color: var(--paper); }
+  .footer-gold { height: 1.5px; width: 36px; background: var(--gold); margin-top: 12px; }
+  .footer-right { font-family: var(--mono); font-size: 9px; color: var(--depth); letter-spacing: 0.12em; line-height: 2.4; text-align: right; position: relative; z-index: 2; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     COVER
+════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-ghost">kos</div>
+  <div class="cover-top">
+    <div class="cover-top-label">Kos Homes Ltd. · Brand Identity Guide · 2025</div>
+    <div class="cover-top-label">Confidential</div>
+  </div>
+  <div class="cover-main">
+    <div class="cover-wm">kos</div>
+    <div class="cover-homes">homes ltd.</div>
+    <div class="gold-bar cover-gold"></div>
+  </div>
+  <div class="cover-foot">
+    <div class="cover-def">
+      "Warmth, comfort, and deep<br>contentment. Being at ease<br>exactly where you are."
+      <span class="cover-source">Norwegian — kos (n.) · kose (v.)</span>
+    </div>
+    <div class="cover-meta">
+      Toronto, Ontario<br>
+      Est. 2019<br>
+      koshomes.ca
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     01 — THE NAME
+════════════════════════════════════ -->
+<div class="def-block">
+  <div class="lbl lbl-inv">01 · The name</div>
+  <div class="def-word">kos</div>
+  <div class="def-phonetic">/kɔs/ · Norwegian · noun & verb</div>
+  <div class="def-grid">
+    <div class="def-pos">noun</div>
+    <div>
+      <div class="def-meaning">Warmth, comfort, and deep contentment. The feeling of being at ease exactly where you are — alone or with others, in winter or summer, indoors or out.</div>
+      <div class="def-example">"Vi koste oss i huset." — We made ourselves at home.</div>
+    </div>
+    <div class="def-pos">verb</div>
+    <div>
+      <div class="def-meaning">To be cosy. To enjoy simple, present pleasures. To inhabit a place fully — not just to occupy it.</div>
+      <div class="def-example">"Kos deg!" — Make yourself comfortable. Enjoy this.</div>
+    </div>
+    <div class="def-pos">adj.</div>
+    <div>
+      <div class="def-meaning">Koselig — the quality of a place, person, or moment that creates the feeling of kos. There is no direct English equivalent.</div>
+      <div class="def-example">"Et koselig hjem." — A home that feels right.</div>
+    </div>
+  </div>
+  <div class="def-origin">Norwegian · related to hygge (Danish) · from Old Norse · root: the act of inhabiting a place warmly</div>
+</div>
+
+<!-- ════════════════════════════════════
+     02 — BRAND STATEMENT
+════════════════════════════════════ -->
+<div class="brand-stmt">
+  <div class="lbl lbl-inv">02 · Brand statement</div>
+  <div class="stmt-main">"We build homes people are proud to live in — without charging them the earth to do it."</div>
+  <div class="gold-bar stmt-gold"></div>
+  <div class="stmt-sub">Kos Homes finds value in buildings others have written off. We take the underused, the overlooked, and the forgotten corners of Toronto's existing housing stock — and make them into something worth belonging to. Not the cheapest. Not the flashiest. Thoughtfully designed, honestly priced, and built to last. The kos feeling in physical form.</div>
+</div>
+
+<!-- ════════════════════════════════════
+     03 — ORIGIN STORY
+════════════════════════════════════ -->
+<div class="sec sec-paper">
+  <div class="lbl">03 · Origin story</div>
+  <div class="two">
+    <div class="col">
+      <span class="t-label">The first project</span>
+      <div class="t-display" style="margin-bottom:20px; line-height:1.1;">From a garage to a home.</div>
+      <div class="t-body">
+        In 2019, Brayden Irwin's company acquired a 1950s rental building at 325 Sammon Avenue in East York, Toronto. The building had nine garages at its base that had sat mostly unused for years — used for storage, not for living.<br><br>
+        What followed was a three-year process of planning, approvals, and careful construction. The garages were gutted, replumbed, rewired, and reimagined as four homes: three studios and a one-bedroom. Polished concrete floors. Picture windows. Thoughtful layouts. Rent priced a few hundred dollars below the new-build market average in Toronto.<br><br>
+        The design team from Steven Fong Architecture added one detail that stuck: red doors. It became the visual signature of the project and the founding image of the brand.
+      </div>
+    </div>
+    <div class="col">
+      <span class="t-label">The bigger thesis</span>
+      <div class="t-display" style="margin-bottom:20px; line-height:1.1;">Toronto has enough buildings. They need better stewards.</div>
+      <div class="t-body">
+        Kos is part of a growing movement that believes the answer to Toronto's housing crisis isn't only building upward — it's using what's already there, better.<br><br>
+        The city's existing building stock is full of underused space: garages, storage rooms, vacant ground floors, overlooked lots behind mid-rise buildings. These spaces are cheaper to convert than new builds, faster to deliver, and more connected to the fabric of the neighbourhoods they sit in.<br><br>
+        Kos Homes works with architects, engineers, and city planners who share this belief. The Sammon Avenue project has been called a case study in "gentle intensification" by urban planning academics — a demonstration that small, careful, private-sector development can play a meaningful role in addressing Toronto's housing shortage.<br><br>
+        This is not charity. It is conscientious and smart business. The buildings perform financially. They just don't do it at the expense of the people who live in them.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     04 — WHO WE ARE / WHO WE ARE NOT
+════════════════════════════════════ -->
+<div class="sec sec-no-pad" style="border-bottom:0.5px solid var(--rule);">
+  <div style="padding:52px 64px 0;"><div class="lbl">04 · Who we are · Who we are not</div></div>
+  <div class="are-grid">
+    <div class="are-col are-col-dark">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:28px;">We are</div>
+      <div class="are-item">
+        <div class="are-word">Stewards</div>
+        <div class="are-desc">We hold buildings over time. We don't buy to flip. Our business model depends on tenants staying, buildings improving, and neighbourhoods trusting us. We act accordingly.</div>
+      </div>
+      <div class="are-item">
+        <div class="are-word">Honest</div>
+        <div class="are-desc">We say what a space is, what it costs, and why. The seam between old and new is visible — because that's the whole point. We don't disguise the history of a building. We reveal it.</div>
+      </div>
+      <div class="are-item">
+        <div class="are-word">Considered</div>
+        <div class="are-desc">Every detail in a Kos project has been thought about. The layout. The materials. The price. The relationship between the unit and the street. Nothing is accidental, nothing is excessive.</div>
+      </div>
+      <div class="are-item">
+        <div class="are-word">Grounded</div>
+        <div class="are-desc">Literally and figuratively. We build at ground level, in specific neighbourhoods, for specific people. We are not abstract. We are not national. We are Toronto, deeply.</div>
+      </div>
+      <div class="are-item" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+        <div class="are-word">Proud</div>
+        <div class="are-desc">We build things we'd want to live in ourselves. That standard governs every decision. If we wouldn't be proud to show it, we don't do it.</div>
+      </div>
+    </div>
+    <div class="are-col are-col-mid">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.2em;color:var(--mid);text-transform:uppercase;margin-bottom:28px;">We are not</div>
+      <div class="are-item are-item-light">
+        <div class="are-word">Slumlords</div>
+        <div class="are-desc">We believe it matters who owns what. The default in Toronto's rental market is neglect and extraction. We are a deliberate alternative — and we are not apologetic about saying so.</div>
+      </div>
+      <div class="are-item are-item-light">
+        <div class="are-word">Luxury developers</div>
+        <div class="are-desc">We serve the missing middle. We are not competing with glass condos at $3,500/month. We are competing with tired apartments that haven't been cared for in decades. Good design at a fair price is the offer.</div>
+      </div>
+      <div class="are-item are-item-light">
+        <div class="are-word">Community revolutionaries</div>
+        <div class="are-desc">We don't promise to transform neighbourhoods or solve the housing crisis. We do careful, specific work in specific places, and we do it well. Scale through replication — not through inflated promises.</div>
+      </div>
+      <div class="are-item are-item-light">
+        <div class="are-word">Corporate</div>
+        <div class="are-desc">We are a small company doing careful work. The language, the brand, and the communication should reflect that. No "leveraging opportunities." No "unlocking value." No empty developer-speak.</div>
+      </div>
+      <div class="are-item are-item-light" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+        <div class="are-word">Finished</div>
+        <div class="are-desc">Sammon Avenue is the proof of concept, not the ceiling. We are actively building a portfolio of projects that demonstrate what conscientious small-scale development looks like at scale.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     05 — THREE AUDIENCES
+════════════════════════════════════ -->
+<div class="sec sec-paper">
+  <div class="lbl">05 · Our three audiences</div>
+  <div class="aud-three">
+    <div class="aud-cell">
+      <div class="aud-num">Audience 01</div>
+      <div class="aud-title">Investors & funders</div>
+      <div class="aud-body">The primary audience for the brand at this stage of growth. Private investors, real estate funds, and institutional capital looking for a credible alternative to generic development.</div>
+      <div class="aud-wants">
+        <div class="aud-want">A founder who takes the work seriously</div>
+        <div class="aud-want">A clear thesis, not just a project</div>
+        <div class="aud-want">Evidence that the model works financially</div>
+        <div class="aud-want">A brand that reflects the quality of the work</div>
+      </div>
+    </div>
+    <div class="aud-cell">
+      <div class="aud-num">Audience 02</div>
+      <div class="aud-title">City planners & policymakers</div>
+      <div class="aud-body">Urban planners, city councillors, and policy advisors who are looking for private-sector partners who understand the nuance of adaptive reuse and gentle intensification.</div>
+      <div class="aud-wants">
+        <div class="aud-want">Technical competence and architectural rigour</div>
+        <div class="aud-want">Community sensitivity — not just profit motive</div>
+        <div class="aud-want">A replicable model, not a one-off</div>
+        <div class="aud-want">A long-term stake in the neighbourhoods they build in</div>
+      </div>
+    </div>
+    <div class="aud-cell" style="border-right:none;">
+      <div class="aud-num">Audience 03</div>
+      <div class="aud-title">Tenants</div>
+      <div class="aud-body">Design-conscious renters who want a home that feels considered — and who understand that fair rent and good design are not mutually exclusive. People who want a connection to the ground.</div>
+      <div class="aud-wants">
+        <div class="aud-want">A space they're proud to call home</div>
+        <div class="aud-want">A landlord who responds and maintains</div>
+        <div class="aud-want">Fair price for genuine quality</div>
+        <div class="aud-want">A neighbourhood, not just an address</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     06 — THREE BRAND PILLARS
+════════════════════════════════════ -->
+<div class="sec sec-dark sec-no-pad" style="border-bottom:0.5px solid var(--depth);">
+  <div style="padding:52px 64px 0;"><div class="lbl lbl-inv">06 · Brand pillars</div></div>
+  <div class="pillar-three" style="margin-top:32px;">
+    <div class="pillar">
+      <div class="pillar-n">01 — Find</div>
+      <div class="pillar-t">See what others walk past</div>
+      <div class="pillar-b">
+        Kos finds the gap — the underused garage, the overlooked building, the space that was always there waiting to be something more. We work in the hidden potential of Toronto's existing stock. The value was always in there.
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-n">02 — Make</div>
+      <div class="pillar-t">Build things to be proud of</div>
+      <div class="pillar-b">
+        Not the cheapest. Not the flashiest. Thoughtful layouts, quality materials, honest prices. We build things that tenants care for because they are worth caring for. Design is not a luxury — it is how you communicate respect.
+      </div>
+    </div>
+    <div class="pillar" style="border-right:none;">
+      <div class="pillar-n">03 — Stay</div>
+      <div class="pillar-t">Build for belonging</div>
+      <div class="pillar-b">
+        We don't flip. We invest in buildings over time — in neighbourhoods with character, in tenants who want a connection to the ground around them. A Kos project is permanent. That permanence is the point.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     07 — BRAND VOICE
+════════════════════════════════════ -->
+<div class="sec sec-dark sec-no-pad" style="border-bottom:0.5px solid var(--depth);">
+  <div style="padding:52px 64px 0;"><div class="lbl lbl-inv">07 · Brand voice</div></div>
+  <div class="voice-two" style="margin-top:16px;">
+    <div class="vc">
+      <div class="vc-head">Tone — we are</div>
+      <div class="vi">
+        <div class="vi-word">Honest</div>
+        <div class="vi-desc">We say what a space is, what it costs, and why. We name the constraints — budget, regulations, scale — and explain why they matter. The seam shows. That's the point.</div>
+      </div>
+      <div class="vi">
+        <div class="vi-word">Specific</div>
+        <div class="vi-desc">We talk about buildings, not "product." We name streets. We describe materials. We give numbers. The details are the proof.</div>
+      </div>
+      <div class="vi">
+        <div class="vi-word">Grounded</div>
+        <div class="vi-desc">Rooted in Toronto. We don't speak about "the market" in the abstract. We talk about East York, Sammon Avenue, the building at the end of the street that's been empty for a decade.</div>
+      </div>
+      <div class="vi">
+        <div class="vi-word">Quietly confident</div>
+        <div class="vi-desc">We don't need to persuade loudly. The work is the argument. The voice is measured and assured — like a person who knows what they're doing and doesn't need to announce it.</div>
+      </div>
+    </div>
+    <div class="vc">
+      <div class="vc-head">Tone — we are not</div>
+      <div class="vi">
+        <div class="vi-word">Corporate</div>
+        <div class="vi-desc">No "leveraging synergies." No "unlocking value." No "stakeholder-driven outcomes." We write like people who build things for other people to live in. Because that's what we are.</div>
+      </div>
+      <div class="vi">
+        <div class="vi-word">Aspirational without evidence</div>
+        <div class="vi-desc">We don't promise to transform communities or solve the housing crisis. We show specific work in specific places and let the evidence speak. No inflated claims.</div>
+      </div>
+      <div class="vi">
+        <div class="vi-word">Apologetic</div>
+        <div class="vi-desc">Modest scale is a choice, not a limitation. We don't apologise for being small. We make the case that small — done right — is the point.</div>
+      </div>
+      <div class="vi">
+        <div class="vi-word">Trendy</div>
+        <div class="vi-desc">We don't use the language of startup culture, impact investing, or urban planning buzzwords. We are not a platform. We are a company that builds homes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     08 — WRITING IN PRACTICE
+════════════════════════════════════ -->
+<div class="sec sec-paper">
+  <div class="lbl">08 · Writing in practice</div>
+  <div class="write-two">
+    <div class="wc">
+      <div class="wc-head" style="color:var(--mid);">Don't write this</div>
+
+      <div class="wc-example" style="color:var(--pale); text-decoration:line-through; text-decoration-color:var(--mid);">
+        "Kos Homes is reimagining urban living through innovative adaptive reuse strategies that unlock the untapped potential of Toronto's underutilised building stock."
+      </div>
+      <div class="wc-note">Empty. Generic. Could be any developer. "Reimagining," "innovative," "untapped potential" — none of these say anything.</div>
+
+      <div class="wc-divider"></div>
+
+      <div class="wc-example" style="color:var(--pale); text-decoration:line-through; text-decoration-color:var(--mid);">
+        "Our community-centred approach creates transformative spaces that elevate the tenant experience and foster meaningful connections."
+      </div>
+      <div class="wc-note">"Transformative," "elevate," "foster" — the language of a grant application, not a company that builds homes.</div>
+
+      <div class="wc-divider"></div>
+
+      <div class="wc-example" style="color:var(--pale); text-decoration:line-through; text-decoration-color:var(--mid);">
+        "We are passionate about delivering best-in-class housing solutions for Toronto's evolving rental landscape."
+      </div>
+      <div class="wc-note">"Passionate," "best-in-class," "solutions" — hollow. No evidence. No specifics. No personality.</div>
+    </div>
+
+    <div class="wc">
+      <div class="wc-head" style="color:var(--gold);">Write this instead</div>
+
+      <div class="wc-example" style="color:var(--void);">
+        "Nine garages. Four homes. Three years of planning, one rezoning hearing, and a lot of replumbing. That's how 325 Sammon Ave got its red doors."
+      </div>
+      <div class="wc-note">Specific. Honest. Has a story. You can picture it.</div>
+
+      <div class="wc-divider"></div>
+
+      <div class="wc-example" style="color:var(--void);">
+        "We charge $1,900 for a studio because that's what we think a studio like this should cost. Not because it's the most we can get."
+      </div>
+      <div class="wc-note">Direct. Declares a value. Earns trust by saying something a developer usually doesn't.</div>
+
+      <div class="wc-divider"></div>
+
+      <div class="wc-example" style="color:var(--void);">
+        "Toronto has a lot of buildings. Most of them aren't being used as well as they could be. We're trying to change that — one garage at a time."
+      </div>
+      <div class="wc-note">Confident without being grandiose. Acknowledges scale while making the case for the method.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     09 — WORDMARK
+════════════════════════════════════ -->
+<div style="border-bottom:0.5px solid var(--rule);">
+  <div style="padding:40px 64px 0;"><div class="lbl">09 · Wordmark</div></div>
+  <div class="wm-hero">
+    <div class="wm-main">kos</div>
+    <div class="wm-sub">homes ltd.</div>
+  </div>
+  <div class="wm-three">
+    <div class="wm-c" style="background:var(--void);">
+      <div class="wm-mark" style="color:var(--paper);">kos</div>
+      <div class="wm-tag" style="color:var(--depth);">homes ltd.</div>
+      <div class="wm-cap" style="color:var(--mid);">Primary — on Void</div>
+    </div>
+    <div class="wm-c" style="background:var(--paper);">
+      <div class="wm-mark" style="color:var(--void);">kos</div>
+      <div class="wm-tag" style="color:var(--mid);">homes ltd.</div>
+      <div class="wm-cap" style="color:var(--pale);">On Paper</div>
+    </div>
+    <div class="wm-c" style="background:var(--depth); border-right:none;">
+      <div class="wm-mark" style="color:var(--paper);">kos</div>
+      <div class="wm-tag" style="color:var(--mid);">homes ltd.</div>
+      <div class="wm-cap" style="color:var(--mid);">On Depth</div>
+    </div>
+  </div>
+  <div class="wm-donts">
+    <div class="wm-dont">
+      <div class="wm-dont-head">Never capitalise</div>
+      <div class="wm-dont-ex">Kos</div>
+      <div class="wm-dont-note">Always lowercase. The restraint is intentional — it signals quiet confidence, not volume.</div>
+    </div>
+    <div class="wm-dont">
+      <div class="wm-dont-head">Never use on gold</div>
+      <div class="wm-dont-ex" style="color:var(--gold);">kos</div>
+      <div class="wm-dont-note">Kos Gold is an accent only. It is never used as a background for the wordmark or headline text.</div>
+    </div>
+    <div class="wm-dont">
+      <div class="wm-dont-head">Never add taglines to the mark</div>
+      <div class="wm-dont-ex" style="font-size:16px;">kos homes ltd. · "building better"</div>
+      <div class="wm-dont-note">The wordmark stands alone. No straplines appended. The work is the tagline.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     10 — ICON MARK
+════════════════════════════════════ -->
+<div style="border-bottom:0.5px solid var(--rule);">
+  <div style="padding:40px 64px 0;"><div class="lbl">10 · Icon mark</div></div>
+  <div class="icon-split">
+    <div class="icon-stage">
+      <svg width="200" height="200" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="24" width="13" height="132" rx="2" fill="#F4EFE6" opacity="0.15"/>
+        <rect x="139" y="24" width="13" height="132" rx="2" fill="#F4EFE6"/>
+        <line x1="41" y1="90" x2="139" y2="38" stroke="#F4EFE6" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="41" y1="90" x2="139" y2="142" stroke="#F4EFE6" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="18" y1="162" x2="162" y2="162" stroke="#C49A3C" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="icon-info">
+      <span class="t-label">Primary mark — the story in geometry</span>
+      <div class="icon-title">Old and new, joined</div>
+      <div class="icon-body">
+        The dimmed left bar is what existed — the original building, present but faded.<br>
+        The solid right bar is what it became — the Kos intervention, clear and permanent.<br>
+        The diagonals are the act of joining them — the moment of transformation.<br>
+        The gold ground line is the earth it stands on.<br><br>
+        Not a letter. Not a building. Not a door.<br>
+        The story of every Kos project in a single mark.
+      </div>
+      <div class="icon-sizes">
+        <div class="isq" style="width:80px;height:80px;">
+          <svg width="44" height="44" viewBox="0 0 180 180" fill="none"><rect x="28" y="24" width="13" height="132" rx="2" fill="#F4EFE6" opacity="0.15"/><rect x="139" y="24" width="13" height="132" rx="2" fill="#F4EFE6"/><line x1="41" y1="90" x2="139" y2="38" stroke="#F4EFE6" stroke-width="5.5" stroke-linecap="round"/><line x1="41" y1="90" x2="139" y2="142" stroke="#F4EFE6" stroke-width="5.5" stroke-linecap="round"/><line x1="18" y1="162" x2="162" y2="162" stroke="#C49A3C" stroke-width="3" stroke-linecap="round" opacity="0.6"/></svg>
+        </div>
+        <div class="isq" style="width:52px;height:52px;">
+          <svg width="28" height="28" viewBox="0 0 180 180" fill="none"><rect x="28" y="24" width="13" height="132" rx="2" fill="#F4EFE6" opacity="0.15"/><rect x="139" y="24" width="13" height="132" rx="2" fill="#F4EFE6"/><line x1="41" y1="90" x2="139" y2="38" stroke="#F4EFE6" stroke-width="7" stroke-linecap="round"/><line x1="41" y1="90" x2="139" y2="142" stroke="#F4EFE6" stroke-width="7" stroke-linecap="round"/></svg>
+        </div>
+        <div class="isq" style="width:36px;height:36px;border-radius:3px;">
+          <svg width="20" height="20" viewBox="0 0 180 180" fill="none"><rect x="28" y="24" width="15" height="132" rx="2" fill="#F4EFE6" opacity="0.15"/><rect x="137" y="24" width="15" height="132" rx="2" fill="#F4EFE6"/><line x1="43" y1="90" x2="137" y2="38" stroke="#F4EFE6" stroke-width="9" stroke-linecap="round"/><line x1="43" y1="90" x2="137" y2="142" stroke="#F4EFE6" stroke-width="9" stroke-linecap="round"/></svg>
+        </div>
+        <div class="isq" style="width:24px;height:24px;border-radius:2px;">
+          <svg width="14" height="14" viewBox="0 0 180 180" fill="none"><rect x="30" y="24" width="18" height="132" rx="2" fill="#F4EFE6" opacity="0.15"/><rect x="132" y="24" width="18" height="132" rx="2" fill="#F4EFE6"/><line x1="48" y1="90" x2="132" y2="38" stroke="#F4EFE6" stroke-width="12" stroke-linecap="round"/><line x1="48" y1="90" x2="132" y2="142" stroke="#F4EFE6" stroke-width="12" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="icon-lockups">
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.18em;color:var(--mid);text-transform:uppercase;margin-bottom:4px;">Lockups</div>
+    <div class="lk">
+      <div class="lk-ico" style="background:var(--void);">
+        <svg width="16" height="16" viewBox="0 0 180 180" fill="none"><rect x="28" y="24" width="13" height="132" rx="2" fill="#F4EFE6" opacity="0.15"/><rect x="139" y="24" width="13" height="132" rx="2" fill="#F4EFE6"/><line x1="41" y1="90" x2="139" y2="38" stroke="#F4EFE6" stroke-width="8" stroke-linecap="round"/><line x1="41" y1="90" x2="139" y2="142" stroke="#F4EFE6" stroke-width="8" stroke-linecap="round"/></svg>
+      </div>
+      <span class="lk-wm" style="color:var(--void);">kos</span>
+      <span class="lk-homes" style="color:var(--mid);">homes ltd.</span>
+    </div>
+    <div class="lk" style="background:var(--void);padding:12px;border-radius:3px;">
+      <div class="lk-ico" style="background:rgba(244,239,230,0.07);">
+        <svg width="16" height="16" viewBox="0 0 180 180" fill="none"><rect x="28" y="24" width="13" height="132" rx="2" fill="#F4EFE6" opacity="0.15"/><rect x="139" y="24" width="13" height="132" rx="2" fill="#F4EFE6"/><line x1="41" y1="90" x2="139" y2="38" stroke="#F4EFE6" stroke-width="8" stroke-linecap="round"/><line x1="41" y1="90" x2="139" y2="142" stroke="#F4EFE6" stroke-width="8" stroke-linecap="round"/></svg>
+      </div>
+      <span class="lk-wm" style="color:var(--paper);">kos</span>
+      <span class="lk-homes" style="color:var(--depth);">homes ltd.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     11 — COLOUR PALETTE
+════════════════════════════════════ -->
+<div style="border-bottom:0.5px solid var(--rule);">
+  <div style="padding:40px 64px 32px;"><div class="lbl">11 · Colour palette</div></div>
+  <div class="pal">
+    <div class="sw" style="background:#141210;">
+      <span class="sw-role" style="color:rgba(244,239,230,0.25);">Primary</span>
+      <div class="sw-info"><span class="sw-name" style="color:#F4EFE6;">Void</span><span class="sw-hex" style="color:#F4EFE6;">#141210</span></div>
+    </div>
+    <div class="sw" style="background:#26211A;">
+      <div class="sw-info"><span class="sw-name" style="color:#F4EFE6;">Depth</span><span class="sw-hex" style="color:#F4EFE6;">#26211A</span></div>
+    </div>
+    <div class="sw" style="background:#6B6358;">
+      <div class="sw-info"><span class="sw-name" style="color:#141210;">Mid</span><span class="sw-hex" style="color:#141210;">#6B6358</span></div>
+    </div>
+    <div class="sw" style="background:#C8C0B4;">
+      <div class="sw-info"><span class="sw-name" style="color:#141210;">Pale</span><span class="sw-hex" style="color:#141210;">#C8C0B4</span></div>
+    </div>
+    <div class="sw" style="background:#F4EFE6; border-right:0.5px solid rgba(0,0,0,0.08);">
+      <div class="sw-info"><span class="sw-name" style="color:#6B6358;">Paper</span><span class="sw-hex" style="color:#6B6358;">#F4EFE6</span></div>
+    </div>
+    <div class="sw accent-sw" style="background:#C49A3C;">
+      <span class="sw-role" style="color:rgba(20,18,16,0.4);">Accent</span>
+      <div class="sw-info"><span class="sw-name" style="color:#141210;">Kos Gold</span><span class="sw-hex" style="color:#141210;">#C49A3C</span></div>
+    </div>
+  </div>
+  <div class="pal-rules">
+    <div class="pr">
+      <div class="pr-t">Void through Paper</div>
+      <div class="pr-b">The formal exterior. Used everywhere for every primary surface, headline, and body copy. Sharp, precise, credible. The suit Brayden walks into the room in.</div>
+    </div>
+    <div class="pr">
+      <div class="pr-t">Kos Gold — once per surface</div>
+      <div class="pr-b">The warm interior. Used as a single detail per application — a rule, a dot, a vertical bar, a ground line. Never as a background. Never as a headline. The warmth you find when you look closely.</div>
+    </div>
+    <div class="pr">
+      <div class="pr-t">The palette test</div>
+      <div class="pr-b">Remove the wordmark. Cover the name. Five near-warm neutrals and one specific aged gold — you should know immediately that it's Kos. No other developer in Toronto owns this combination.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     12 — TYPOGRAPHY
+════════════════════════════════════ -->
+<div style="border-bottom:0.5px solid var(--rule);">
+  <div style="padding:40px 64px 0;"><div class="lbl">12 · Typography</div></div>
+  <div class="type-two">
+    <div class="type-col" style="background:var(--void);">
+      <div class="type-eyebrow">Display — Cormorant Garamond Light</div>
+      <div class="type-specimen">A home<br>built right.</div>
+      <div class="type-scale">
+        <div class="type-row">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--paper);">Display</span>
+          <span class="type-tag">44px · Light 300</span>
+        </div>
+        <div class="type-row">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--paper);">Heading</span>
+          <span class="type-tag">28px · Light 300</span>
+        </div>
+        <div class="type-row">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;font-style:italic;color:var(--pale);">Subheading</span>
+          <span class="type-tag">20px · Light Italic</span>
+        </div>
+        <div class="type-row">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;color:var(--mid);">Body serif</span>
+          <span class="type-tag">16px · Light</span>
+        </div>
+      </div>
+      <div style="margin-top:28px;padding-top:20px;border-top:0.5px solid var(--depth);">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;color:var(--depth);line-height:1.8;">
+          Use for all display text, headlines, pull quotes, and the wordmark. The thin weight gives it architectural restraint. Never use Bold — weight comes from size, not stroke.
+        </div>
+      </div>
+    </div>
+    <div class="type-col" style="background:var(--void);">
+      <div class="type-eyebrow">Body & labels — DM Mono Light</div>
+      <div class="type-mono-spec">
+        Thoughtful layouts.<br>
+        Quality materials.<br>
+        Fair price. Nothing wasted.<br>
+        Nothing missing.<br><br>
+        Adaptive reuse housing<br>
+        for Toronto's missing middle.<br><br>
+        Aa Bb Cc Dd Ee Ff Gg Hh<br>
+        Ii Jj Kk Ll Mm Nn Oo Pp<br>
+        0 1 2 3 4 5 6 7 8 9<br>
+        ! @ # $ % & * ( )
+      </div>
+      <div style="margin-top:28px;padding-top:20px;border-top:0.5px solid var(--depth);">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;color:var(--depth);line-height:1.8;">
+          Use for all body copy, labels, captions, and functional text. The monospace grid gives it precision and honesty — it reads like material specifications, not marketing copy. Letter-spacing 0.04em for body, 0.18–0.22em for uppercase labels.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     13 — APPLICATIONS
+════════════════════════════════════ -->
+<div style="border-bottom:0.5px solid var(--rule);">
+  <div style="padding:40px 64px 32px;"><div class="lbl">13 · Applications</div></div>
+  <div class="apps">
+
+    <div class="app">
+      <div class="app-cap">Business cards — gold as close-up reward</div>
+      <div class="bc-stage">
+        <div class="bc bc-paper">
+          <div>
+            <div class="bc-mark" style="color:var(--void);">kos <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;color:var(--mid);">homes</span></div>
+            <div class="bc-gold"></div>
+          </div>
+          <div>
+            <div class="bc-name" style="color:var(--mid);">Brayden Irwin</div>
+            <div class="bc-detail" style="color:var(--pale);">Principal · koshomes.ca</div>
+            <div class="bc-detail" style="color:var(--pale);">Toronto, Ontario</div>
+          </div>
+        </div>
+        <div class="bc bc-dark">
+          <div>
+            <div class="bc-mark" style="color:var(--paper);">kos <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;color:var(--depth);">homes</span></div>
+            <div class="bc-gold"></div>
+          </div>
+          <div>
+            <div class="bc-name" style="color:var(--depth);">Brayden Irwin</div>
+            <div class="bc-detail" style="color:var(--mid);">Principal · koshomes.ca</div>
+            <div class="bc-detail" style="color:var(--mid);">Toronto, Ontario</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app">
+      <div class="app-cap">Building signage — gold as vertical accent</div>
+      <div class="sign-stage">
+        <div>
+          <div class="sign-mark">kos homes</div>
+          <div class="sign-sub">325 Sammon Ave · East York · Toronto</div>
+        </div>
+        <div class="sign-plate">
+          <div class="sign-plate-gold"></div>
+          <div class="sign-plate-text">Unit G1<br>Kos Homes Ltd.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app" style="border-bottom:none;">
+      <div class="app-cap">Pitch deck cover</div>
+      <div class="pitch-stage">
+        <div class="pitch-bg">kos</div>
+        <div class="pitch-mark">kos</div>
+        <div>
+          <div class="pitch-gold"></div>
+          <div class="pitch-title">Investor Overview · Adaptive Reuse Housing · Toronto</div>
+          <div class="pitch-meta">koshomes.ca · Kos Homes Ltd. · Est. 2019</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app" style="border-bottom:none;">
+      <div class="app-cap">Website header</div>
+      <div class="web-stage">
+        <div class="web-nav">
+          <div class="web-mark">kos homes</div>
+          <div class="web-links">
+            <span class="web-link">Projects</span>
+            <span class="web-link">Approach</span>
+            <span class="web-link">Leasing</span>
+            <span class="web-link">Contact</span>
+          </div>
+        </div>
+        <div>
+          <div class="web-hero">Homes worth<br>being proud of.</div>
+          <div class="web-cta">
+            <div class="web-cta-dot"></div>
+            <span class="web-cta-txt">Now leasing · East York</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     14 — PHOTOGRAPHY DIRECTION
+════════════════════════════════════ -->
+<div class="sec sec-paper">
+  <div class="lbl">14 · Photography direction</div>
+  <div class="three">
+    <div class="tc">
+      <span class="t-label t-label-gold">Show</span>
+      <div class="t-h2" style="margin-bottom:12px;">Material honesty</div>
+      <div class="t-body">Polished concrete floors. Exposed brick. The junction between old and new. The drainage cleanout cover that shows the space used to be a garage. These details are the story — don't hide them.</div>
+    </div>
+    <div class="tc">
+      <span class="t-label t-label-gold">Show</span>
+      <div class="t-h2" style="margin-bottom:12px;">The neighbourhood</div>
+      <div class="t-body">Cedar trees along the property line. The street at dawn. A tenant's bicycle by the door. The connection to the ground that high-rise living can't offer. Context is the point.</div>
+    </div>
+    <div class="tc" style="border-right:none;">
+      <span class="t-label" style="color:var(--mid);">Avoid</span>
+      <div class="t-h2" style="margin-bottom:12px;">Staged perfection</div>
+      <div class="t-body">Styled interiors with props from West Elm. Drone shots of glass towers. Stock photography of happy millennials. The photography should look like a building someone actually lives in.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     15 — LEGAL & NAMING
+════════════════════════════════════ -->
+<div class="sec sec-paper" style="border-top:0.5px solid var(--rule);">
+  <div class="lbl">15 · Legal name & usage</div>
+  <div class="two">
+    <div class="col">
+      <span class="t-label">Full legal name</span>
+      <div class="t-display" style="margin-bottom:16px;">Kos Homes Ltd.</div>
+      <div class="t-body">
+        The legal entity is <strong style="color:var(--void);font-weight:400;">Kos Homes Ltd.</strong> — incorporated in Ontario under the Business Corporations Act. In Ontario, Ltd. (Limited) carries the same legal standing as Inc. or Corp. and is appropriate for a founder-led company of this scale and permanence. Ltd. signals: established, enduring, and accountable.<br><br>
+        The suffix appears on all legal documents, contracts, and invoices. It is always written as "Ltd." — never "Limited" in full on branded materials.
+      </div>
+    </div>
+    <div class="col">
+      <span class="t-label">Day-to-day usage</span>
+      <div class="t-display" style="margin-bottom:16px;">Kos Homes</div>
+      <div class="t-body">
+        In everyday branded contexts — the website, social media, signage, and verbal communication — the company is referred to as <strong style="color:var(--void);font-weight:400;">Kos Homes</strong>, without the suffix.<br><br>
+        The wordmark uses lowercase <strong style="color:var(--void);font-weight:400;">kos homes</strong> — always. The Ltd. appears beneath in DM Mono when formality is required: pitch decks, stationery, and official materials.<br><br>
+        In conversation, the company is simply "Kos." Never "Kos Homes Limited," never "KH," never an acronym.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<div class="footer">
+  <div class="footer-bg">kos</div>
+  <div class="footer-left">
+    <div class="footer-mark">kos</div>
+    <div class="footer-gold"></div>
+  </div>
+  <div class="footer-right">
+    <div style="font-family:var(--serif);font-size:18px;font-weight:300;font-style:italic;color:var(--mid);margin-bottom:12px;line-height:1.5;">
+      "Sharp on the outside.<br>Warm on the inside.<br>That's the brand."
+    </div>
+    Kos Homes Ltd.<br>
+    Toronto, Ontario<br>
+    koshomes.ca · Est. 2019
+  </div>
+</div>
+
+</body>
+</html>
